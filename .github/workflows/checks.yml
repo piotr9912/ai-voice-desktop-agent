@@ -1,0 +1,31 @@
+name: Echo desktop checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.14'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            speech.txt
+      - run: python -m pip install -r requirements.txt -r speech.txt
+      - run: python -m unittest discover -v
+      - run: python -m voice.speech
+      - run: python -c "from voice.speech import valid, PATH; from pywhispercpp.model import Model; assert valid(); Model(str(PATH),language='pl',n_threads=2)"

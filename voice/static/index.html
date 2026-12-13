@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo • Asystent głosowy</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b><i>▮❙▏</i> Echo</b><span>Asystent głosowy</span
+        ><small id="status">Łączenie…</small>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="hero">
+          <small>STEROWANIE GŁOSEM &nbsp; / &nbsp; PL</small>
+          <h1>Co mam zrobić?</h1>
+          <div id="wave">
+            <button id="mic" aria-label="Nagraj lub zakończ" disabled>
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+              </svg>
+            </button>
+          </div>
+          <p id="state" role="status">Wpisz polecenie lub wybierz przykład</p>
+        </div>
+        <form>
+          <label for="text">Polecenie</label
+          ><textarea
+            id="text"
+            maxlength="250"
+            required
+            rows="2"
+            placeholder="Powiedz lub wpisz polecenie…"
+          ></textarea>
+          <label for="file">Plik do analizy</label
+          ><select id="file">
+            <option value="">
+              Wybierz automatycznie, jeśli jest jeden pasujący plik
+            </option>
+          </select>
+          <label id="llm" hidden
+            ><input type="checkbox" id="ai" /> Przekaż fragmenty PDF do
+            lokalnego modelu Ollama</label
+          >
+          <button id="plan" class="primary">Pokaż plan →</button>
+        </form>
+        <p id="error" role="alert"></p>
+        <div id="approval" hidden>
+          <small>OCZEKUJE NA DECYZJĘ</small>
+          <h2 id="action"></h2>
+          <p id="target"></p>
+          <div class="row">
+            <button id="no">Anuluj</button
+            ><button class="primary" id="yes">Zatwierdź i wykonaj</button>
+          </div>
+        </div>
+        <div id="result" hidden>
+          <small>WYNIK</small>
+          <h2 id="title"></h2>
+          <pre id="out"></pre>
+          <button id="download">Pobierz wynik TXT ↓</button>
+        </div>
+      </section>
+      <aside>
+        <h2>Gotowe polecenia</h2>
+        <p>Kliknij przykład, by wstawić tekst.</p>
+        <div id="examples"></div>
+        <hr />
+        <div class="row">
+          <h2>Folder roboczy</h2>
+          <button id="refresh">Odśwież</button>
+        </div>
+        <p id="folder"></p>
+        <div id="list"></div>
+      </aside>
+    </main>
+    <footer>
+      Mikrofon działa tylko podczas nagrywania. Sprawdź treść i cel przed
+      zatwierdzeniem.
+    </footer>
+  </body>
+</html>

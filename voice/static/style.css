@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #17233a;
+  background: #f1f5f8;
+  font:
+    15px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+nav,
+main,
+footer {
+  width: min(1060px, 93%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dfe5eb;
+}
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+nav {
+  height: 74px;
+}
+nav b {
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+i {
+  font-style: normal;
+  color: #027569;
+}
+nav span {
+  padding-left: 14px;
+  border-left: 1px solid #ccd5de;
+  color: #596579;
+}
+nav small {
+  margin-left: auto;
+  color: #10685d;
+}
+main {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 22px;
+  align-items: start;
+  padding-top: 32px;
+}
+section,
+aside {
+  min-width: 0;
+  background: white;
+  box-shadow: 0 6px 25px #12223406;
+  border-radius: 20px;
+  border: 1px solid #dee5ec;
+  overflow: hidden;
+}
+aside,
+form,
+#approval,
+#result {
+  padding: 26px;
+}
+.hero {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 120%, #1d535a, #11233b 73%);
+  color: white;
+  padding: 28px 8px;
+}
+small {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+.hero small {
+  color: #7ee0c3;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.3px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+p,
+footer {
+  color: #52657a;
+  font-size: 14px;
+}
+#state {
+  color: #d9ecee;
+}
+#wave {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 20px 0 23px;
+}
+#wave:before,
+#wave:after {
+  content: "";
+  width: 29%;
+  height: 64px;
+  background: repeating-linear-gradient(
+    90deg,
+    #78dac0 0 3px,
+    transparent 3px 8px
+  );
+  clip-path: polygon(
+    0 46%,
+    18% 40%,
+    24% 18%,
+    32% 42%,
+    44% 34%,
+    53% 0,
+    62% 35%,
+    75% 13%,
+    82% 40%,
+    100% 48%,
+    100% 52%,
+    82% 60%,
+    75% 87%,
+    62% 65%,
+    53% 100%,
+    44% 66%,
+    32% 58%,
+    24% 82%,
+    18% 60%,
+    0 54%
+  );
+}
+#wave:after {
+  transform: scaleX(-1);
+}
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cbd6e1;
+  border-radius: 10px;
+  padding: 11px 14px;
+  max-width: 100%;
+}
+button {
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button:hover:enabled {
+  background: #eef9f7;
+  color: #04685e;
+}
+#mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 0;
+  background: #83f0cc;
+  color: #10243a;
+  box-shadow: 0 0 0 9px #79ecd21c;
+}
+#mic.live {
+  background: #ff967b;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+label[hidden] {
+  display: none;
+}
+textarea,
+select {
+  width: 100%;
+  margin: 7px 0 16px;
+  resize: vertical;
+  display: block;
+}
+.primary {
+  background: #086e65;
+  color: white;
+  border-color: #086e65;
+}
+.primary:hover:enabled {
+  background: #064d46;
+  color: white;
+}
+#plan {
+  width: 100%;
+  margin-top: 5px;
+}
+.row {
+  justify-content: space-between;
+}
+#examples,
+#list {
+  margin-top: 16px;
+  display: grid;
+  gap: 9px;
+}
+aside button {
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#examples button:before {
+  content: "›";
+  color: #087d70;
+  margin-right: 10px;
+}
+#refresh {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+#list button {
+  border: 0;
+  background: #f3f6fa;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dce5eb;
+  margin: 25px 0;
+}
+#folder {
+  font: 12px/1.5 monospace;
+  margin-top: 8px;
+}
+#approval,
+#result {
+  background: #effaf7;
+  border-top: 1px solid #cce4de;
+}
+#target,
+pre {
+  white-space: pre-wrap;
+  margin: 12px 0;
+}
+pre {
+  font: 14px/1.6 monospace;
+}
+#result,
+#approval,
+#folder,
+#error {
+  overflow-wrap: anywhere;
+}
+#error:not(:empty) {
+  padding: 0 26px 20px;
+  color: #963711;
+}
+footer {
+  text-align: center;
+  padding: 24px 0;
+}
+@media (max-width: 780px) {
+  main {
+    grid-template-columns: 1fr;
+    padding-top: 16px;
+  }
+  nav span {
+    display: none;
+  }
+  aside,
+  form,
+  #approval,
+  #result {
+    padding: 18px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  nav {
+    height: 60px;
+  }
+}

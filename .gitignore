@@ -1,0 +1,12 @@
+.venv/
+.models/
+demo/
+.env*
+__pycache__/
+*.pyc
+.ruff_cache/
+*.wav
+*.raw
+*.csv
+*.xlsx
+*.pdf
