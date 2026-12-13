@@ -21,8 +21,8 @@ goto run
 set "ECHO_TEXT_ONLY=1"
 echo Tryb tekstowy. Mikrofon jest wylaczony.
 :run
-echo Po komunikacie Uvicorn running otworz http://127.0.0.1:8011
-"%PY%" -m uvicorn voice.app:app --host 127.0.0.1 --port 8011 --no-access-log || goto failed
+echo Echo 1.1 - przegladarka otworzy sie automatycznie.
+"%PY%" -m voice.launch || goto failed
 exit /b 0
 :failed
 echo Sprawdz komunikat powyzej i START_PL.md

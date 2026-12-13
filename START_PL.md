@@ -3,7 +3,7 @@
 1. Rozpakuj ZIP do nowego folderu. Otwórz w VS Code katalog z plikiem start_windows.bat. Wybierz Terminal → New Terminal.
 2. W PowerShell sprawdź wersję przez `py -3 --version`. Zalecany jest Python 3.12–3.14 x64.
 3. Uruchom `.\start_windows.bat`. Pierwszy start wymaga internetu. Instalator pobierze biblioteki i około 60 MB modelu Whisper. Jeśli chcesz tylko tekst, użyj `.\start_windows.bat text`.
-4. Po komunikacie „Uvicorn running” otwórz http://127.0.0.1:8011 w Edge lub Chrome. Zostaw terminal otwarty. Ctrl+C zatrzyma serwer.
+4. Echo 1.1 otworzy nową kartę na wolnym porcie. Jeżeli karta nie pojawi się automatycznie, skopiuj adres z wiersza „Echo 1.1 | http://127.0.0.1:…” do nowej karty. Nie korzystaj ze starej zakładki na porcie 8011. Zostaw terminal otwarty. Ctrl+C zatrzyma serwer.
 5. Kliknij mikrofon, zezwól na dostęp i powiedz „Przygotuj raport z dzisiejszych transakcji”. Kliknij ponownie, by zakończyć. Limit wynosi 15 sekund. Sprawdź tekst, także słowo „nie”. Whisper potrafi pomijać lub dodawać słowa. W razie pomyłki popraw tekst ręcznie.
 6. Kliknij **Pokaż plan**. Sprawdź nazwę pliku oraz datę i wybierz **Zatwierdź i wykonaj** lub **Anuluj**. Po dwóch minutach trzeba utworzyć nowy plan. Wynik można pobrać w formacie TXT.
 

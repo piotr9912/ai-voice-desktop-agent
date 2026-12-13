@@ -6,7 +6,7 @@ A Polish-speaking operations analyst can ask for today's settlement report, insp
 
 ## Run
 
-On Windows 11 with 64-bit Python 3.12–3.14 run `.\start_windows.bat` in PowerShell. Use `.\start_windows.bat text` to skip speech setup. Open [Echo](http://127.0.0.1:8011). Edge and Chrome are the recommended browsers. The first run creates three synthetic files under demo. To use another flat directory set ECHO_FOLDER to its absolute path before startup. Use trusted test data only.
+On Windows 11 with 64-bit Python 3.12–3.14 run `.\start_windows.bat` in PowerShell. Use `.\start_windows.bat text` to skip speech setup. Echo 1.1 opens a browser tab on a free loopback port. If needed, copy the exact URL printed by the launcher. Each launch has its own address. Edge and Chrome are the recommended browsers. The first run creates three synthetic files under demo. To use another flat directory set ECHO_FOLDER to its absolute path before startup. Use trusted test data only.
 
 For Linux development run the following from the repository root. The VS Code launcher is Windows-only.
 

@@ -21,6 +21,7 @@ async def startup(app):
 
 
 app = FastAPI(lifespan=startup, docs_url=None, redoc_url=None, openapi_url=None)
+app.state.port = 8011
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
@@ -28,19 +29,23 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 async def local(request: Request, call_next):
     h = request.headers
     host = h.get("host")
-    # A link from another site may open the static shell, never an API endpoint.
+    port = app.state.port
+    if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+        return JSONResponse({"detail": "Echo 1.1: otwórz adres z terminala."}, 403)
+    # The landing page contains no API key or user data. Some browsers omit
+    # navigation metadata or send Origin: null when following an external link.
     landing = (
         request.method == "GET"
         and request.url.path == "/"
-        and h.get("sec-fetch-mode") == "navigate"
-        and h.get("sec-fetch-dest") == "document"
+        and h.get("sec-fetch-dest") in (None, "document")
     )
-    if (
-        host not in ("127.0.0.1:8011", "localhost:8011")
-        or h.get("origin") not in (None, "http://" + host)
-        or (h.get("sec-fetch-site") == "cross-site" and not landing)
+    if not landing and (
+        h.get("origin") not in (None, "http://" + host)
+        or h.get("sec-fetch-site") == "cross-site"
     ):
-        return JSONResponse({"detail": "Local only"}, 403)
+        return JSONResponse(
+            {"detail": "Echo 1.1: wymagane lokalne źródło żądania."}, 403
+        )
     if request.method == "POST":
         if h.get("x-echo-key") != KEY:
             return JSONResponse({"detail": "Odśwież stronę."}, 403)
