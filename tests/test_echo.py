@@ -57,6 +57,26 @@ class Echo(unittest.TestCase):
                 self.post("plan", text="Analizuj Excel", name=name).status_code, 400
             )
 
+    def test_external_link_opens_only_the_homepage(self):
+        headers = {
+            "Sec-Fetch-Site": "cross-site",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Dest": "document",
+        }
+        page = self.client.get("/", headers=headers)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("text/html", page.headers["content-type"])
+        for url in ("/api/info", "/static/main.js"):
+            self.assertEqual(self.client.get(url, headers=headers).status_code, 403)
+        for extra in ({"Host": "example.org"}, {"Sec-Fetch-Dest": "iframe"}):
+            self.assertEqual(
+                self.client.get("/", headers=headers | extra).status_code, 403
+            )
+        response = self.client.post(
+            "/api/plan", headers=headers | self.headers, json={"text": "Podsumuj PDF"}
+        )
+        self.assertEqual(response.status_code, 403)
+
     def test_origin(self):
         self.assertEqual(
             self.client.get(
