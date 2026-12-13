@@ -22,7 +22,7 @@ class Echo(unittest.TestCase):
         cls.addClassCleanup(env.stop)
         os.environ.pop("ECHO_FOLDER", None)
         os.environ.pop("ECHO_TEXT_ONLY", None)
-        root = patch.object(files, "ROOT", Path(tmp.name) / "demo")
+        root = patch.object(files, "ROOT", Path(tmp.name).resolve() / "demo")
         root.start()
         cls.addClassCleanup(root.stop)
         cls.client = TestClient(app, base_url="http://127.0.0.1:8011").__enter__()
@@ -32,6 +32,10 @@ class Echo(unittest.TestCase):
 
     def post(self, route, **data):
         return self.client.post("/api/" + route, json=data, headers=self.headers)
+
+    def test_demo_inventory(self):
+        names = {p.name for p in files.files()}
+        self.assertEqual(names, {"transakcje.csv", "procedura.pdf", "raport.xlsx"})
 
     def test_examples(self):
         for k, (cmd, _) in agent.COMMANDS.items():
